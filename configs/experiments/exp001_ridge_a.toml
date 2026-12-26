@@ -1,0 +1,19 @@
+id = "exp001_ridge_a"
+stage = 1
+dataset = "vienna4x22"
+split = "leave_one_piece_out"
+model = "ridge"
+renderer = "pianoteq"
+seed = 42
+features = [
+    "pitch",
+    "duration",
+    "metrical_position",
+    "written_dynamics",
+    "local_context",
+]
+targets = ["velocity", "local_tempo", "onset_residual_ms", "duration_ratio"]
+notes = "Baseline A: ridge-регрессия на базовых нотных и метрических признаках"
+
+[model_params]
+alpha = 1.0

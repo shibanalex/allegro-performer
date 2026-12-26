@@ -1,0 +1,22 @@
+id = "exp002_ridge_b"
+stage = 1
+dataset = "vienna4x22"
+split = "leave_one_piece_out"
+model = "ridge"
+renderer = "pianoteq"
+seed = 42
+features = [
+    "pitch",
+    "duration",
+    "metrical_position",
+    "written_dynamics",
+    "local_context",
+    "cadence_proximity",
+    "phrase_position",
+    "harmonic_tension",
+]
+targets = ["velocity", "local_tempo", "onset_residual_ms", "duration_ratio"]
+notes = "TODO(Алексей): зафиксировать итоговый набор структурных признаков до просмотра теста (Недели 5–6)"
+
+[model_params]
+alpha = 1.0

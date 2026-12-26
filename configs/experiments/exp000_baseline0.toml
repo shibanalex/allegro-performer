@@ -1,0 +1,12 @@
+id = "exp000_baseline0"
+stage = 1
+dataset = "vienna4x22"
+split = "leave_one_piece_out"
+model = "baseline0"
+renderer = "pianoteq"
+seed = 42
+features = []
+targets = ["velocity", "local_tempo", "onset_residual_ms", "duration_ratio"]
+notes = "Буквальное MIDI с фиксированным темпом и динамикой"
+
+[model_params]

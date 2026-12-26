@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Блокирует попадание документации (*.md, docs/), данных, логов, аудио, MIDI, весов и soundfont в git.
+blocked=()
+
+while IFS= read -r -d '' path; do
+    lower="${path,,}"
+
+    case "$lower" in
+        *.md|docs/*|data/*|runs/*|audio/*)
+            blocked+=("$path (запрещённый путь или документация .md)")
+            continue
+            ;;
+        *.wav|*.flac|*.mp3|*.ogg|*.mid|*.midi|*.pt|*.pth|*.ckpt|*.onnx|*.safetensors|*.sf2|*.sfz)
+            blocked+=("$path (аудио, MIDI, веса модели или soundfont)")
+            continue
+            ;;
+    esac
+done < <(git diff --cached --name-only -z --diff-filter=ACM)
+
+if ((${#blocked[@]} > 0)); then
+    echo "ОШИБКА pre-commit: коммит заблокирован политикой репозитория allegro-performer." >&2
+    echo "Обнаружены запрещённые файлы в индексе:" >&2
+    for item in "${blocked[@]}"; do
+        echo "  - $item" >&2
+    done
+    echo "Уберите их из индекса командой: git restore --staged <файл>" >&2
+    exit 1
+fi

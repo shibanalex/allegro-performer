@@ -1,0 +1,34 @@
+# Локальная документация (не публиковать)
+*.md
+/docs/
+
+# Данные, запуски, аудио, веса и soundfont-файлы
+/data/
+/runs/
+/audio/
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.mid
+*.midi
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.sf2
+*.sfz
+
+# Python и инструменты
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.env*
+.DS_Store
+notebooks/.ipynb_checkpoints/
